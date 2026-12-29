@@ -1,4 +1,4 @@
 { "name": "@systemcraft/orchestrator", "version": "0.1.0", "private": true, "type": "module", "main": "./src/index.ts", "types": "./src/index.ts", "exports": { ".": "./src/index.ts" },
   "dependencies": { "@systemcraft/shared": "0.1.0", "@systemcraft/knowledge": "0.1.0", "@systemcraft/engine": "0.1.0",
-    "@anthropic-ai/sdk": "^1.23.0", "fastify": "^5.2.0", "@fastify/static": "^11.0.0", "openid-client": "^6.9.1", "pg": "^8.13.0" },
+    "@anthropic-ai/sdk": "^1.25.0", "fastify": "^5.2.0", "@fastify/static": "^11.0.0", "openid-client": "^6.9.1", "pg": "^8.13.0" },
   "devDependencies": { "@types/pg": "^8.11.0" } }
