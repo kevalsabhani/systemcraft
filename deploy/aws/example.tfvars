@@ -1,0 +1,7 @@
+domain               = "systemcraft.example.com"
+certificate_arn      = "arn:aws:acm:us-east-1:123456789012:certificate/00000000-0000-0000-0000-000000000000"
+image                = "123456789012.dkr.ecr.us-east-1.amazonaws.com/systemcraft:8d68d32"
+alert_email          = "oncall@example.com"
+oidc_issuer          = "https://login.example.com"
+oidc_client_id       = "systemcraft"
+oidc_allowed_domains = "example.com"

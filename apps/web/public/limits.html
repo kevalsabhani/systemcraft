@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Known limits · SystemCraft</title>
+    <meta name="description" content="What the SystemCraft beta covers, and what it does not." />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/page.css" />
+  </head>
+  <body>
+    <header><a href="/"><img src="/logo.svg" alt="" width="28" height="28" />Open SystemCraft</a></header>
+    <main>
+      <h1>Beta: known limits</h1>
+      <p>SystemCraft is in beta. It is tested, but its estimates have not yet been compared with real AWS bills. Use it to compare designs, and check the result before you rely on it.</p>
+
+      <h2>Prices</h2>
+      <ul>
+        <li>Costs use AWS on-demand list prices for US East (N. Virginia). The app shows when they were last checked.</li>
+        <li>Backups, support plans, taxes and private discounts are not included. The (i) under each result lists what is.</li>
+        <li>Costs for Azure and for other AWS regions are comparisons only. Whether a design passes is always checked with US East prices and AWS limits.</li>
+      </ul>
+
+      <h2>Capacity and latency</h2>
+      <ul>
+        <li>Capacity depends on your application. Until you enter a measured value, it is an assumption.</li>
+        <li>The app shows how likely a design still passes when capacity varies by 20%.</li>
+      </ul>
+
+      <h2>AI answers and your key</h2>
+      <ul>
+        <li>AI answers can be wrong. Like the estimates, they are not professional advice.</li>
+        <li>You pay Anthropic for the requests made with your API key. Use a separate key with a low spend limit: the daily limit in this app does not replace it.</li>
+      </ul>
+
+      <h2>Your designs</h2>
+      <ul>
+        <li>Designs are kept in this browser only. Clearing its data deletes them. Use <b>My designs → Download all</b> to keep a copy, and <b>Restore</b> to bring it back.</li>
+        <li>A design can have up to 200 components and 400 connections.</li>
+      </ul>
+
+      <h2>Experimental parts</h2>
+      <p>The command line and the GitHub Action can change before version 1.0.0. The Terraform files and team accounts can also change after it.</p>
+    </main>
+    <footer>
+      <p><a href="/guide.html">User guide</a> <a href="/limits.html">Known limits</a> <a href="/privacy.html">Your data</a> <a href="/THIRD-PARTY-NOTICES.txt">Open source notices</a></p>
+      <p>SystemCraft is not affiliated with, or endorsed by, Amazon Web Services, Microsoft or Anthropic.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+# SystemCraft on your own servers with accounts, teams and saved designs. Nothing leaves your network except sign-in
+# with your identity provider, and AI calls by people who add their own key (LIVE_AI=off stops those).
+#
+#   cp deploy/compose.env.example .env    and fill it in
+#   docker compose -f docker-compose.yml -f deploy/compose.accounts.yml up -d
+#
+# Put your own HTTPS proxy in front (sign-in needs HTTPS): it must set X-Forwarded-For and forward to port 8080.
+services:
+  systemcraft:
+    environment:
+      DATABASE_URL: postgres://systemcraft:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD to letters and digits}@db:5432/systemcraft
+      PUBLIC_URL: ${PUBLIC_URL:?set PUBLIC_URL, for example https://systemcraft.example.com}
+      OIDC_ISSUER: ${OIDC_ISSUER:?set OIDC_ISSUER}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:?set OIDC_CLIENT_ID}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?set OIDC_CLIENT_SECRET}
+      OIDC_ALLOWED_DOMAINS: ${OIDC_ALLOWED_DOMAINS:-}
+      OIDC_TRUST_EMAIL: ${OIDC_TRUST_EMAIL:-off}
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_USER: systemcraft
+      POSTGRES_DB: systemcraft
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - systemcraft-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "systemcraft"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  systemcraft-db:

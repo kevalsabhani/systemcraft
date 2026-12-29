@@ -1,0 +1,8 @@
+# Reads SystemCraft's counters. Set METRICS_TOKEN on the server, and put the same value in the file named below.
+scrape_configs:
+  - job_name: systemcraft
+    scrape_interval: 30s
+    authorization: { credentials_file: /etc/prometheus/systemcraft.token }
+    static_configs:
+      - targets: ["10.0.0.5:8080"] # each server itself, not the load balancer or nginx: they hide /metrics
+rule_files: [alerts.yml]

@@ -1,0 +1,23 @@
+# A public demo on Render (https://render.com), on its free plan: see DEPLOY.md, "Render".
+# It holds no secrets. Visitors add their own AI key in the page, and their designs stay in their browser.
+services:
+  - type: web
+    name: systemcraft
+    runtime: docker
+    plan: free
+    region: oregon # it cannot be changed later: ohio, virginia, frankfurt and singapore are the others
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass # CI runs the tests, so the image leaves them out
+    envVars:
+      - key: IMAGE_TESTS
+        value: "off"
+      - key: PORT
+        value: "8080"
+      # Render's own proxies and Cloudflare in front of them. Never "true": anyone could then pass for another address
+      - key: TRUST_PROXY
+        value: loopback,uniquelocal,cloudflare
+      - key: ENGINE_THREADS
+        value: "1"
+      # where "Report a problem" leads, such as your repository's page for new issues; Render asks for it
+      - key: REPORT_URL
+        sync: false

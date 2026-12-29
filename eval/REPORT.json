@@ -1,0 +1,1356 @@
+{
+  "generatedFor": {
+    "engineVersion": "engine-2.3.0",
+    "modelVersion": "m-e130be114d945f39",
+    "priceBook": "organizer-v1",
+    "capacityModel": "capmodel-v2",
+    "llm": "off (template and deterministic proposer)"
+  },
+  "engine": {
+    "golden": [
+      {
+        "id": "F1-w1",
+        "title": "Design W1 at 2 KB (the worked example)",
+        "source": "systemcraft_data.pdf, fixture 1",
+        "verdict": "FEASIBLE",
+        "totalCost": 322.15,
+        "worst": 127.09,
+        "resultDigest": "6ce0e4445b53e6654f8ac4c0b0ed2fc8d8b48a61f21250c8261407295b240bd4",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F2a-w1-transfer",
+        "title": "W1 with data sent out switched on",
+        "source": "systemcraft_data.pdf, fixture 2",
+        "verdict": "FEASIBLE",
+        "totalCost": 700.58,
+        "worst": 127.09,
+        "resultDigest": "d8d26ead823a640b22367dec7f58f5ac02ba87cb23483284e0fb063d81b8caad",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F2b-w1-10kb-transfer",
+        "title": "W1 at 10 KB with data sent out",
+        "source": "systemcraft_data.pdf, fixture 2",
+        "verdict": "INFEASIBLE",
+        "totalCost": 2214.31,
+        "worst": 127.09,
+        "resultDigest": "4cd3947f8d94c3393f5e8a588fdf521a7b931149fac5056a2c688a43328ca00d",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F2c-w1-gateway",
+        "title": "W1's workload through an API gateway",
+        "source": "systemcraft_data.pdf, fixture 2",
+        "verdict": "INFEASIBLE",
+        "totalCost": 2672.81,
+        "worst": 131.09,
+        "resultDigest": "fa90c9df45306996b59ea4466d129417feaee0fc105914d3cc6895f0994240c1",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F3a-surge3-unscaled",
+        "title": "W1, 3× surge, unscaled",
+        "source": "systemcraft_data.pdf, fixture 3",
+        "verdict": "INFEASIBLE",
+        "totalCost": 322.15,
+        "worst": "SATURATED",
+        "resultDigest": "e3b8661861c4d08eea2962d5f5b1113a8fe23e17f2338458213907871adcb6b6",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F3b-surge3-scaled",
+        "title": "W1, 3× surge, scaled in repair mode",
+        "source": "systemcraft_data.pdf, fixture 3",
+        "verdict": "FEASIBLE",
+        "totalCost": 400.01,
+        "worst": 287.32,
+        "resultDigest": "c062b33731c7a00ab9f6c844fbfe4a32ca21959c8f03c9f9884cec9ccd8d7384",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F3c-vertical-sql-large",
+        "title": "Vertical vs horizontal at 3×: db1 on sql_large × 1",
+        "source": "systemcraft_data.pdf, fixture 3 table",
+        "verdict": "INFEASIBLE",
+        "totalCost": 520.71,
+        "worst": "SATURATED",
+        "resultDigest": "9620ceca4f7ac1d52a414c67d171908db958d31180b29141618d853add44eb40",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F3d-horizontal-sql-small-3",
+        "title": "Vertical vs horizontal at 3×: db1 on sql_small × 3 (write-bound)",
+        "source": "systemcraft_data.pdf, fixture 3 table",
+        "verdict": "INFEASIBLE",
+        "totalCost": 591.43,
+        "worst": "SATURATED",
+        "resultDigest": "8fa7362680406dc7fb42af31579fa30bc3061e552c574ee9faa467577b8b360e",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F3e-sql-medium-3",
+        "title": "Vertical vs horizontal at 3×: db1 on sql_medium × 3",
+        "source": "systemcraft_data.pdf, fixture 3 table",
+        "verdict": "INFEASIBLE",
+        "totalCost": 666.62,
+        "worst": "SATURATED",
+        "resultDigest": "4218d1c20bd1735d7eb9584cf74ca1fd4e27ea305466477a5d1efb29b4b1aaf8",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F4-read-replica",
+        "title": "3× surge with a read replica (sql_medium × 2)",
+        "source": "systemcraft_data.pdf, fixture 4",
+        "verdict": "FEASIBLE",
+        "totalCost": 534.65,
+        "worst": 274.82,
+        "resultDigest": "6a69f33b9fd6f64321a1362bf90d6c124713e983a75f9b8fb97e16f896e50efc",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F5-nosql-swap",
+        "title": "3× surge with the database swapped to NoSQL",
+        "source": "systemcraft_data.pdf, fixture 5",
+        "verdict": "FEASIBLE",
+        "totalCost": 694.21,
+        "worst": 267.32,
+        "resultDigest": "dc9ddcc92cdee7656ef7c1a1de388c490d292425fbd427bb37425990503c5fb2",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F6a-queue-5x",
+        "title": "5× surge with a queue on api1~db1",
+        "source": "systemcraft_data.pdf, fixture 6",
+        "verdict": "FEASIBLE",
+        "totalCost": 662.27,
+        "worst": 322.67,
+        "resultDigest": "2ca2e74cbaa6b1e8174c94d271b4dabdf3f804850f79739c465e3b9062eb4385",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F6b-no-queue-5x",
+        "title": "5× surge without the queue",
+        "source": "systemcraft_data.pdf, fixture 6",
+        "verdict": "FEASIBLE",
+        "totalCost": 570.79,
+        "worst": 237.67,
+        "resultDigest": "fffdae1519d0570d5909205bbf788ecf9682a9720905c5cb7388bb78460d8d19",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F7-window-20",
+        "title": "Fixture 6's design with a 20-minute completion window",
+        "source": "systemcraft_data.pdf, fixture 7",
+        "verdict": "INFEASIBLE",
+        "totalCost": 662.27,
+        "worst": 322.67,
+        "resultDigest": "89fdc036c0abfbdf93895c17f7892b5fb4cb51acb09618664b804203bfa5104b",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F8-flash-nosql",
+        "title": "Flash-sale web template with NoSQL, sized",
+        "source": "systemcraft_data.pdf, fixture 8",
+        "verdict": "FEASIBLE",
+        "totalCost": 1478.08,
+        "worst": 351,
+        "resultDigest": "2db4b143cfdfd7e821a14d46459db596db72ef7aa42607ab1a7397706d5af634",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F8b-flash-nosql-transfer",
+        "title": "Fixture 8 with data sent out",
+        "source": "systemcraft_data.pdf, fixture 8",
+        "verdict": "FEASIBLE",
+        "totalCost": 2272.27,
+        "worst": 351,
+        "resultDigest": "2898fc8881e2be4c365b4d02ee31536ca17d93623c29cb117e91c00fe53c4422",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F9-sample3",
+        "title": "Sample 3: multi-tenant SaaS",
+        "source": "systemcraft_data.pdf, fixture 9",
+        "verdict": "FEASIBLE",
+        "totalCost": 776.52,
+        "worst": 113.59,
+        "resultDigest": "e06522a9a66035b5a859bd1e461bc77192e996f54b1b57c57f15005343ecf58b",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F10-sample3-100ms",
+        "title": "Sample 3 with a 100 ms latency limit",
+        "source": "systemcraft_data.pdf, fixture 10",
+        "verdict": "INFEASIBLE",
+        "totalCost": 776.52,
+        "worst": 113.59,
+        "resultDigest": "8c716171be98c9800ccc121c1a8c6d73d57c5013e5386549cb511b6c48f34639",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F11-sample2",
+        "title": "Sample 2: data pipeline",
+        "source": "systemcraft_data.pdf, fixture 11",
+        "verdict": "FEASIBLE",
+        "totalCost": 573.73,
+        "worst": 321,
+        "resultDigest": "383dfe02f67e220240f9de1bd2712a4629286648f84464253a51cc452fcf8b46",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "F12-diagnostics",
+        "title": "A cycle, a disconnected node and a missing setting",
+        "source": "systemcraft_data.pdf, fixture 12",
+        "verdict": "FEASIBLE",
+        "totalCost": 322.15,
+        "worst": 119.94,
+        "resultDigest": "6d02f565259e20964c43b3b394381441cf604b48ae1ae8aeb3f6458b0c7f4896",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "V1-cache-aside",
+        "title": "W1 drawn cache-aside: the database still sees 400 RPS",
+        "source": "hand-checked: 800 × (1 − 0.75) + 200 = 400",
+        "verdict": "FEASIBLE",
+        "totalCost": 322.15,
+        "worst": 126,
+        "resultDigest": "547c5cb067561678e257caf3eddaf5a9ed1ee5ed5169d23146cdb3fda7b2b3fa",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "V2-empty",
+        "title": "Empty design",
+        "source": "edge case",
+        "verdict": "FEASIBLE",
+        "totalCost": 0,
+        "worst": 0,
+        "resultDigest": "",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "V3-zero-rps",
+        "title": "0 RPS: provisioned costs still apply, latency = base latency",
+        "source": "edge case",
+        "verdict": "FEASIBLE",
+        "totalCost": 322.15,
+        "worst": 27,
+        "resultDigest": "64e42e0771a8e9e54be954cbd48c7289a80b52a7cdba322c55dd8499a1ea7f97",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "V4-async-without-queue",
+        "title": "An async edge that does not leave a queue stays sync",
+        "source": "load rules",
+        "verdict": "FEASIBLE",
+        "totalCost": 322.15,
+        "worst": 127.09,
+        "resultDigest": "6d869783f2522f7777979368d73d551e6ebf745716279bc5cc8c0fbf2039dd4a",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "V5-queue-without-consumer",
+        "title": "A queue with no consumer",
+        "source": "queue rules",
+        "verdict": "FEASIBLE",
+        "totalCost": 532.39,
+        "worst": 127.09,
+        "resultDigest": "249a1193db6bd99a2c3bce39081073fe0763be465c008aabe32dbd0c055e93ee",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "V5b-edge-from-sink",
+        "title": "An edge leaving a data store carries nothing",
+        "source": "edge case",
+        "verdict": "FEASIBLE",
+        "totalCost": 322.35,
+        "worst": 127.09,
+        "resultDigest": "370e1daab61e22f05cc2189a51b92a0c1cc43cb0d26240fc83c327b7f2892df6",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "V6-invalid",
+        "title": "Invalid input: unknown tier and dangling edge",
+        "source": "input checks",
+        "verdict": "INVALID",
+        "totalCost": null,
+        "worst": "NOT_APPLICABLE",
+        "resultDigest": "",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "V7-legacy-v1-design",
+        "title": "An older design file still loads",
+        "source": "older design files",
+        "verdict": "FEASIBLE",
+        "totalCost": 322.15,
+        "worst": 127.09,
+        "resultDigest": "67a9bff94902a4130b5be817cf903f07e90b31c1582dc8ad99c9572b6b8393a9",
+        "pass": true,
+        "fails": []
+      }
+    ],
+    "goldenPassRate": 1,
+    "beyondSamples": [
+      {
+        "id": "X1-production",
+        "title": "Production profile: load balancer, service and database, every charge",
+        "source": "AWS price list, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 538.41,
+        "worst": 33.14,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X2-production-peak",
+        "title": "The same at a 4× peak: the load balancer's capacity units rise for the peak hours only",
+        "source": "AWS price list, by hand",
+        "verdict": "INFEASIBLE",
+        "totalCost": 543.87,
+        "worst": "SATURATED",
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X3-cdn",
+        "title": "A CDN's data sent out",
+        "source": "Price chart, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 272.56,
+        "worst": 33.33,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X4-billing-units",
+        "title": "A queue bills a 100 KB message as two 64 KB units",
+        "source": "AWS price list, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 220.37,
+        "worst": 40.01,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X5-data-moved",
+        "title": "A NAT gateway's hours and the data it moves",
+        "source": "Price chart, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 200.29,
+        "worst": 34.33,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X6-percentiles",
+        "title": "p95 and p99 of one part at half load",
+        "source": "Exponential response time: mean × ln 20 and mean × ln 100",
+        "verdict": "FEASIBLE",
+        "totalCost": 36.04,
+        "worst": 40,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X7-commitment",
+        "title": "X1 with a one-year commitment for the service and the database",
+        "source": "AWS price list, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 502.35,
+        "worst": 33.14,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X8-percentiles-chain",
+        "title": "p95 and p99 along two parts, each at half load",
+        "source": "Mean of the sum, plus the root of the summed squares of each part's distance from its mean",
+        "verdict": "FEASIBLE",
+        "totalCost": 72.08,
+        "worst": 80,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X9-never-clears",
+        "title": "A queue whose reader is too slow even between peaks",
+        "source": "Price chart, by hand",
+        "verdict": "INFEASIBLE",
+        "totalCost": 423.48,
+        "worst": 55,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X10-availability",
+        "title": "Availability of parts in one zone and in two",
+        "source": "Each part's service agreement, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 153.8,
+        "worst": 32.25,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X11-calls-per-request",
+        "title": "Two calls to the database for each request, and one file in a hundred",
+        "source": "Price chart, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 97.49,
+        "worst": 53.33,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X12-nosql-units",
+        "title": "NoSQL bills a 5 KB item as two reads or five writes (advanced)",
+        "source": "Price chart and AWS billing units, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 258.76,
+        "worst": 38.33,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X13-nosql-units-production",
+        "title": "The same at AWS's own prices, with logs and data sent out",
+        "source": "AWS price list, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 415.66,
+        "worst": 38.33,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X14-measured-knee",
+        "title": "A service measured to double its latency at 60% load, at 60% load",
+        "source": "Definition of the measured knee, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 162.97,
+        "worst": 40,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X15-network",
+        "title": "A database whose network fills before its processor",
+        "source": "AWS baseline bandwidth of a db.t4g.medium, by hand",
+        "verdict": "INFEASIBLE",
+        "totalCost": 58.95,
+        "worst": 6.25,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X16-read-replicas",
+        "title": "Read copies of a database add half of what they could serve (advanced)",
+        "source": "Price chart and the stated efficiency, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 328.73,
+        "worst": 5.33,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X17-function-duration",
+        "title": "A function that runs for 300 ms: the time beyond 100 ms is billed",
+        "source": "AWS price list, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 793.3,
+        "worst": 300,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X18-retries",
+        "title": "Losing one database copy, with nine in ten calls retried",
+        "source": "Price chart, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 302.21,
+        "worst": 50.21,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X19-two-caches",
+        "title": "Two caches that each take half of the reads",
+        "source": "Price chart, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 207.45,
+        "worst": 108.12,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X20-entry-shares",
+        "title": "Two ways in that take three quarters and one quarter of the traffic",
+        "source": "Price chart, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 116.62,
+        "worst": 101,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X21-cdn-data-once",
+        "title": "Data a CDN sends out is not billed again as the system's",
+        "source": "AWS price list, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 587.92,
+        "worst": 33.33,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X22-peaks-too-close",
+        "title": "A queue that empties between peaks, but not before the next one",
+        "source": "Price chart, by hand",
+        "verdict": "INFEASIBLE",
+        "totalCost": 484.74,
+        "worst": 105,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X23-standby",
+        "title": "A database with a standby in a second zone (advanced)",
+        "source": "Price chart, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 118.9,
+        "worst": 6.25,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X24-volume-bands",
+        "title": "Data sent out across three price bands",
+        "source": "AWS price list, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 7828.06,
+        "worst": 20.01,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X25-connections",
+        "title": "Ten services with 50 database connections each",
+        "source": "AWS connection limit of a db.t4g.medium, by hand",
+        "verdict": "INFEASIBLE",
+        "totalCost": 566,
+        "worst": 26.25,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X26-pooler",
+        "title": "The same behind a connection pooler",
+        "source": "AWS price list, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 587.9,
+        "worst": 26.25,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X27-both-sides",
+        "title": "Two services that call each other across zones: each side of the transfer is billed",
+        "source": "AWS price list, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 538.36,
+        "worst": 41.67,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X28-worker-rate",
+        "title": "A worker that handles 100 messages a second, sent 150",
+        "source": "Price chart, by hand",
+        "verdict": "INFEASIBLE",
+        "totalCost": 301.84,
+        "worst": 33.57,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X29-measured-knee",
+        "title": "A database measured to double its time at 40% load, at 70%",
+        "source": "AWS price list, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 196.48,
+        "worst": 20,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X30-workflow-steps",
+        "title": "A workflow of four steps, billed by the step",
+        "source": "AWS price list, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 2706.65,
+        "worst": 70.01,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X31-writes-through-a-cache",
+        "title": "A cache that reads and writes both pass through: it answers reads alone",
+        "source": "Price chart, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 227.8,
+        "worst": 75.39,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X32-function-concurrency",
+        "title": "Functions of 300 ms at 4,000 a second: 1,200 run at once, over the quota of 1,000",
+        "source": "AWS price list, by hand",
+        "verdict": "INFEASIBLE",
+        "totalCost": 31732.26,
+        "worst": 300,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X33-three-years",
+        "title": "X1 with a three-year commitment for the service and the database",
+        "source": "AWS price list, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 463.27,
+        "worst": 33.14,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X34-credits-of-the-primary",
+        "title": "CPU credits of a database with a read copy: the copy is of a size that is never short of them",
+        "source": "AWS price list, by hand",
+        "verdict": "INFEASIBLE",
+        "totalCost": 258.79,
+        "worst": 25,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X35-new-connections",
+        "title": "A load balancer with many small requests: new connections set its capacity units",
+        "source": "AWS price list, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 913.03,
+        "worst": 23.85,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X36-advanced-commitment",
+        "title": "Advanced profile: a one-year commitment for a service and its database",
+        "source": "Price chart × the stated 0.64, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 88.5,
+        "worst": 32.14,
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "X37-network-across-copies",
+        "title": "X15 with a read copy: the two share what is sent, so the network no longer fills",
+        "source": "AWS baseline bandwidth of a db.t4g.medium, by hand",
+        "verdict": "FEASIBLE",
+        "totalCost": 193.09,
+        "worst": 5.04,
+        "pass": true,
+        "fails": []
+      }
+    ],
+    "propertyRuns": 2000,
+    "propertyFailures": [],
+    "sizer": [
+      {
+        "free": 191.76,
+        "case": "W1 at 400 RPS, latency limit none",
+        "claim": "proven_minimum",
+        "sizer": 191.76,
+        "exhaustive": 191.76,
+        "agrees": true
+      },
+      {
+        "free": 227.8,
+        "case": "W1 at 600 RPS, latency limit 150",
+        "claim": "proven_minimum",
+        "sizer": 227.8,
+        "exhaustive": 227.8,
+        "agrees": true
+      },
+      {
+        "free": 263.84,
+        "case": "W1 at 800 RPS, latency limit 120",
+        "claim": "proven_minimum",
+        "sizer": 263.84,
+        "exhaustive": 263.84,
+        "agrees": true
+      },
+      {
+        "free": 191.76,
+        "case": "W1 at 300 RPS, latency limit 60",
+        "claim": "proven_minimum",
+        "sizer": 191.76,
+        "exhaustive": 191.76,
+        "agrees": true
+      },
+      {
+        "free": 227.8,
+        "case": "W1 at 700 RPS, latency limit 400",
+        "claim": "proven_minimum",
+        "sizer": 227.8,
+        "exhaustive": 227.8,
+        "agrees": true
+      },
+      {
+        "free": 263.84,
+        "case": "W1 at 900 RPS, latency limit none",
+        "claim": "proven_minimum",
+        "sizer": 263.84,
+        "exhaustive": 263.84,
+        "agrees": true
+      },
+      {
+        "free": 263.84,
+        "case": "W1 at 800 RPS, latency limit 60",
+        "claim": "best_found",
+        "sizer": 335.92,
+        "exhaustive": 335.92,
+        "agrees": true
+      },
+      {
+        "free": 263.84,
+        "case": "W1 at 800 RPS, latency limit 50",
+        "claim": "best_found",
+        "sizer": 408,
+        "exhaustive": 408,
+        "agrees": true
+      },
+      {
+        "free": 227.8,
+        "case": "W1 at 500 RPS, latency limit 40",
+        "claim": "best_found",
+        "sizer": 408,
+        "exhaustive": 408,
+        "agrees": true
+      },
+      {
+        "free": 225.88,
+        "case": "Two services in a row at 300 RPS, latency limit 70",
+        "claim": "best_found",
+        "sizer": 409.19,
+        "exhaustive": 409.19,
+        "agrees": true
+      },
+      {
+        "free": 229.77,
+        "case": "Two services in a row at 200 RPS, 3× peaks, latency limit 80",
+        "claim": "best_found",
+        "sizer": 302.65,
+        "exhaustive": 302.65,
+        "agrees": true
+      },
+      {
+        "free": 241.57,
+        "case": "A cache and a side job at 700 RPS, latency limit 100",
+        "claim": "best_found",
+        "sizer": 349.69,
+        "exhaustive": 349.69,
+        "agrees": true
+      },
+      {
+        "free": 313.65,
+        "case": "A cache and a side job at 900 RPS, latency limit 80",
+        "claim": "best_found",
+        "sizer": 457.81,
+        "exhaustive": 457.81,
+        "agrees": true
+      }
+    ]
+  },
+  "grounding": {
+    "fixtures": [
+      {
+        "id": "ok-1",
+        "title": "Grounded answer (tokens only)",
+        "expected": "pass",
+        "got": "pass",
+        "correct": true,
+        "blocked": []
+      },
+      {
+        "id": "ok-2",
+        "title": "Grounded answer with allowed names and a change",
+        "expected": "pass",
+        "got": "pass",
+        "correct": true,
+        "blocked": []
+      },
+      {
+        "id": "ok-3",
+        "title": "Counting the options, and pointing back at them, is allowed",
+        "expected": "pass",
+        "got": "pass",
+        "correct": true,
+        "blocked": []
+      },
+      {
+        "id": "bad-digits",
+        "title": "Invented dollar figure",
+        "expected": "block",
+        "got": "block",
+        "correct": true,
+        "blocked": [
+          "GG3: $412",
+          "GG3: 92%"
+        ]
+      },
+      {
+        "id": "bad-latency",
+        "title": "Invented latency",
+        "expected": "block",
+        "got": "block",
+        "correct": true,
+        "blocked": [
+          "GG3: 48",
+          "NW: 48 ms"
+        ]
+      },
+      {
+        "id": "bad-fullwidth",
+        "title": "Full-width percent sign (NFKC)",
+        "expected": "block",
+        "got": "block",
+        "correct": true,
+        "blocked": [
+          "GG3: ８０％",
+          "GG3: 80%"
+        ]
+      },
+      {
+        "id": "bad-verdict",
+        "title": "Verdict written as a word",
+        "expected": "block",
+        "got": "block",
+        "correct": true,
+        "blocked": [
+          "GG5: feasible"
+        ]
+      },
+      {
+        "id": "bad-words",
+        "title": "Number words (\"twice as expensive\")",
+        "expected": "block",
+        "got": "block",
+        "correct": true,
+        "blocked": [
+          "NW: twice",
+          "NW: half"
+        ]
+      },
+      {
+        "id": "bad-ref",
+        "title": "A handle the model was never shown",
+        "expected": "block",
+        "got": "block",
+        "correct": true,
+        "blocked": [
+          "GG2: {{f99}}"
+        ]
+      },
+      {
+        "id": "bad-node",
+        "title": "A node that is not in the design",
+        "expected": "block",
+        "got": "block",
+        "correct": true,
+        "blocked": [
+          "GG2: {{node:db9}}"
+        ]
+      },
+      {
+        "id": "bad-multiply",
+        "title": "Multiplication sign",
+        "expected": "block",
+        "got": "block",
+        "correct": true,
+        "blocked": [
+          "GG3: ×3."
+        ]
+      },
+      {
+        "id": "bad-dozen",
+        "title": "Hidden count (\"a dozen replicas\")",
+        "expected": "block",
+        "got": "block",
+        "correct": true,
+        "blocked": [
+          "NW: dozen"
+        ]
+      }
+    ],
+    "fixtureAccuracy": 1,
+    "advisor": [
+      {
+        "right": true,
+        "sample": "w1",
+        "question": "Should we move the database to NoSQL for a 3× surge?",
+        "label": "template",
+        "grounded": true,
+        "report": true,
+        "recommended": "Keep the design, sized for the 3× surge",
+        "untraced": 0
+      },
+      {
+        "right": true,
+        "sample": "w1",
+        "question": "Would a read replica help at a 3× surge?",
+        "label": "template",
+        "grounded": true,
+        "report": true,
+        "recommended": "Keep the design, sized for the 3× surge",
+        "untraced": 0
+      },
+      {
+        "right": true,
+        "sample": "w1",
+        "question": "Should the writes go through a queue for a 5× surge?",
+        "label": "template",
+        "grounded": true,
+        "report": true,
+        "recommended": "Send the writes from Booking API to Bookings database through a queue, as a Message Broker, sized for the 5× surge",
+        "untraced": 0
+      },
+      {
+        "right": true,
+        "sample": "w1",
+        "question": "Is this design OK?",
+        "label": "template",
+        "grounded": true,
+        "report": false,
+        "recommended": null,
+        "untraced": 0
+      },
+      {
+        "right": true,
+        "sample": "pipeline",
+        "question": "Is this design OK?",
+        "label": "template",
+        "grounded": true,
+        "report": false,
+        "recommended": null,
+        "untraced": 0
+      },
+      {
+        "right": true,
+        "sample": "pipeline",
+        "question": "What happens at a 6× surge?",
+        "label": "template",
+        "grounded": true,
+        "report": true,
+        "recommended": "Keep the design, sized for the 6× surge",
+        "untraced": 0
+      },
+      {
+        "right": true,
+        "sample": "pipeline",
+        "question": "Should we move the warehouse to NoSQL?",
+        "label": "template",
+        "grounded": true,
+        "report": true,
+        "recommended": "The current design",
+        "untraced": 0
+      },
+      {
+        "right": true,
+        "sample": "pipeline",
+        "question": "Where is the bottleneck?",
+        "label": "template",
+        "grounded": true,
+        "report": false,
+        "recommended": null,
+        "untraced": 0
+      },
+      {
+        "right": true,
+        "sample": "saas",
+        "question": "Is this design OK?",
+        "label": "template",
+        "grounded": true,
+        "report": false,
+        "recommended": null,
+        "untraced": 0
+      },
+      {
+        "right": true,
+        "sample": "saas",
+        "question": "Should the tenant database move to NoSQL for a 3× surge?",
+        "label": "template",
+        "grounded": true,
+        "report": true,
+        "recommended": "The current design",
+        "untraced": 0
+      },
+      {
+        "right": true,
+        "sample": "saas",
+        "question": "Would a read replica help at a 5× surge?",
+        "label": "template",
+        "grounded": true,
+        "report": true,
+        "recommended": "Keep the design, sized for the 5× surge",
+        "untraced": 0
+      },
+      {
+        "right": true,
+        "sample": "saas",
+        "question": "Should the writes go through a queue for a 10× surge?",
+        "label": "template",
+        "grounded": true,
+        "report": true,
+        "recommended": "Send the writes from Tenant services to Tenant database through a queue, sized for the 10× surge",
+        "untraced": 0
+      }
+    ]
+  },
+  "architect": {
+    "rows": [
+      {
+        "expected": true,
+        "id": "A1 flash-sale template",
+        "further": 1478.08,
+        "furtherDesigns": 37,
+        "asGood": true,
+        "verdict": "FEASIBLE",
+        "proof": "none",
+        "stoppedBy": "no_improving_move",
+        "candidates": 29,
+        "oneChange": 11,
+        "evaluations": 9465,
+        "holds": true,
+        "baseline": null,
+        "best": 1478.08,
+        "changes": "Swap Bookings database to NoSQL Database",
+        "limiting": ""
+      },
+      {
+        "expected": true,
+        "id": "A2 W1",
+        "further": 322.15,
+        "furtherDesigns": 37,
+        "asGood": true,
+        "verdict": "FEASIBLE",
+        "proof": "none",
+        "stoppedBy": "no_improving_move",
+        "candidates": 28,
+        "oneChange": 6,
+        "evaluations": 9325,
+        "holds": true,
+        "baseline": 322.15,
+        "best": 322.15,
+        "changes": "none",
+        "limiting": ""
+      },
+      {
+        "expected": true,
+        "id": "A3 W1 at a $300 budget",
+        "further": null,
+        "furtherDesigns": 37,
+        "asGood": true,
+        "verdict": "INFEASIBLE",
+        "proof": "none",
+        "stoppedBy": "no_improving_move",
+        "candidates": 28,
+        "oneChange": 6,
+        "evaluations": 9325,
+        "holds": true,
+        "baseline": 322.15,
+        "best": 322.15,
+        "changes": "none",
+        "limiting": "budget: total.cost at api1"
+      },
+      {
+        "expected": true,
+        "id": "A4 W1 at 10 KB with data sent out",
+        "further": null,
+        "furtherDesigns": 37,
+        "asGood": true,
+        "verdict": "INFEASIBLE",
+        "proof": "workload",
+        "stoppedBy": "workload_test",
+        "candidates": 0,
+        "oneChange": 0,
+        "evaluations": 0,
+        "holds": true,
+        "baseline": null,
+        "best": null,
+        "changes": "none",
+        "limiting": "budget: total.cost.transfer"
+      },
+      {
+        "expected": true,
+        "id": "A5 W1 at a 3× surge",
+        "further": 400.01,
+        "furtherDesigns": 37,
+        "asGood": true,
+        "verdict": "FEASIBLE",
+        "proof": "none",
+        "stoppedBy": "no_improving_move",
+        "candidates": 29,
+        "oneChange": 6,
+        "evaluations": 9679,
+        "holds": true,
+        "baseline": 400.01,
+        "best": 400.01,
+        "changes": "none",
+        "limiting": ""
+      },
+      {
+        "expected": true,
+        "id": "A6 W1 at a 5× surge, 100 ms limit",
+        "further": 607.81,
+        "furtherDesigns": 37,
+        "asGood": true,
+        "verdict": "FEASIBLE",
+        "proof": "none",
+        "stoppedBy": "no_improving_move",
+        "candidates": 31,
+        "oneChange": 6,
+        "evaluations": 20688,
+        "holds": true,
+        "baseline": 607.81,
+        "best": 607.81,
+        "changes": "none",
+        "limiting": ""
+      },
+      {
+        "expected": true,
+        "id": "A7 Sample 2",
+        "further": 573.73,
+        "furtherDesigns": 93,
+        "asGood": true,
+        "verdict": "FEASIBLE",
+        "proof": "none",
+        "stoppedBy": "no_improving_move",
+        "candidates": 54,
+        "oneChange": 10,
+        "evaluations": 33412,
+        "holds": true,
+        "baseline": 573.73,
+        "best": 573.73,
+        "changes": "none",
+        "limiting": ""
+      },
+      {
+        "expected": true,
+        "id": "A8 Sample 3",
+        "further": 271.88,
+        "furtherDesigns": 124,
+        "asGood": true,
+        "verdict": "FEASIBLE",
+        "proof": "none",
+        "stoppedBy": "no_improving_move",
+        "candidates": 88,
+        "oneChange": 28,
+        "evaluations": 53943,
+        "holds": true,
+        "baseline": 776.52,
+        "best": 271.88,
+        "changes": "Swap Tenant API gateway to Load Balancer; Swap Billing aggregator to Compute",
+        "limiting": ""
+      },
+      {
+        "expected": true,
+        "id": "A9 Sample 3, tenant DB strongly consistent",
+        "further": 309.11,
+        "furtherDesigns": 66,
+        "asGood": true,
+        "verdict": "FEASIBLE",
+        "proof": "none",
+        "stoppedBy": "no_improving_move",
+        "candidates": 34,
+        "oneChange": 20,
+        "evaluations": 16038,
+        "holds": true,
+        "baseline": 776.52,
+        "best": 309.11,
+        "changes": "Remove Settings and roles cache and connect its neighbours directly; Swap Tenant API gateway to Load Balancer; Swap Billing aggregator to Compute",
+        "limiting": ""
+      },
+      {
+        "expected": true,
+        "id": "A10 flash sale, db1 kept as is",
+        "further": 1588.93,
+        "furtherDesigns": 24,
+        "asGood": true,
+        "verdict": "FEASIBLE",
+        "proof": "none",
+        "stoppedBy": "no_improving_move",
+        "candidates": 19,
+        "oneChange": 9,
+        "evaluations": 6801,
+        "holds": true,
+        "baseline": null,
+        "best": 1588.93,
+        "changes": "Send the writes from Booking API to Bookings database through a queue; Swap Queue to Message Broker",
+        "limiting": ""
+      },
+      {
+        "expected": true,
+        "id": "A11 W1 at a 10× peak, 200 ms limit, bookings strongly consistent",
+        "further": 1022.01,
+        "furtherDesigns": 8,
+        "asGood": true,
+        "verdict": "FEASIBLE",
+        "proof": "none",
+        "stoppedBy": "no_improving_move",
+        "candidates": 8,
+        "oneChange": 3,
+        "evaluations": 3600,
+        "holds": true,
+        "baseline": 1022.01,
+        "best": 1022.01,
+        "changes": "none",
+        "limiting": ""
+      },
+      {
+        "expected": true,
+        "id": "A12 small, mostly writes: a saving that needs two changes",
+        "further": 189.69,
+        "furtherDesigns": 37,
+        "asGood": true,
+        "verdict": "FEASIBLE",
+        "proof": "none",
+        "stoppedBy": "no_improving_move",
+        "candidates": 22,
+        "oneChange": 13,
+        "evaluations": 7650,
+        "holds": true,
+        "baseline": 231.59,
+        "best": 189.69,
+        "changes": "Send the writes from App to Store through a queue; Swap Queue to Message Broker",
+        "limiting": ""
+      },
+      {
+        "expected": true,
+        "id": "A13 chain at a 4× peak: a saving that needs three changes",
+        "further": 350.59,
+        "furtherDesigns": 37,
+        "asGood": true,
+        "verdict": "FEASIBLE",
+        "proof": "none",
+        "stoppedBy": "no_improving_move",
+        "candidates": 32,
+        "oneChange": 12,
+        "evaluations": 10610,
+        "holds": true,
+        "baseline": 369.42,
+        "best": 350.59,
+        "changes": "Send the writes from App to Store through a queue; Swap Queue to Message Broker; Add an in-memory cache in front of Store",
+        "limiting": ""
+      },
+      {
+        "expected": true,
+        "id": "A14 chain with a cache at an 8× peak: two changes beat the best single one",
+        "further": 327.78,
+        "furtherDesigns": 37,
+        "asGood": true,
+        "verdict": "FEASIBLE",
+        "proof": "none",
+        "stoppedBy": "no_improving_move",
+        "candidates": 30,
+        "oneChange": 11,
+        "evaluations": 10516,
+        "holds": true,
+        "baseline": 417.86,
+        "best": 327.78,
+        "changes": "Send the writes from App to Store through a queue; Swap Queue to Message Broker",
+        "limiting": ""
+      }
+    ],
+    "reproducible": true
+  },
+  "reviewAndBudget": [
+    {
+      "case": "W1 on Azure: its API and the data sent out, by hand $180.31 and $365.82",
+      "result": "$180.31 and $365.82",
+      "ok": true
+    },
+    {
+      "case": "w1, $400 a month, level \"lean\"",
+      "result": "FEASIBLE at $322.15, 658.1 minutes down a month",
+      "ok": true
+    },
+    {
+      "case": "pipeline, $800 a month, level \"lean\"",
+      "result": "FEASIBLE at $573.73, 658.1 minutes down a month",
+      "ok": true
+    },
+    {
+      "case": "pipeline, $800 a month, level \"safe\"",
+      "result": "FEASIBLE at $792.80, 658.1 minutes down a month",
+      "ok": true
+    },
+    {
+      "case": "saas, $900 a month, level \"lean\"",
+      "result": "FEASIBLE at $776.52, 718.4 minutes down a month",
+      "ok": true
+    },
+    {
+      "case": "saas, $500 a month, parts may be swapped, level \"lean\"",
+      "result": "FEASIBLE at $271.88, 701.2 minutes down a month",
+      "ok": true
+    },
+    {
+      "case": "saas, $500 a month, parts may be swapped, level \"safe\"",
+      "result": "FEASIBLE at $295.52, 271.3 minutes down a month",
+      "ok": true
+    },
+    {
+      "case": "saas, $500 a month, parts may be swapped, level \"roomy\"",
+      "result": "FEASIBLE at $295.72, 271.3 minutes down a month",
+      "ok": true
+    },
+    {
+      "case": "Review of W1 with its API measured at 85% CPU finds a performance problem there",
+      "result": "cost, performance",
+      "ok": true
+    },
+    {
+      "case": "Review of W1 with its API measured at 6% CPU finds a cost problem there",
+      "result": "cost",
+      "ok": true
+    }
+  ]
+}

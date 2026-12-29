@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User guide · SystemCraft</title>
+    <meta name="description" content="How to draw a design, read the results and use the AI features." />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/page.css" />
+  </head>
+  <body>
+    <header><a href="/"><img src="/logo.svg" alt="" width="28" height="28" />Open SystemCraft</a></header>
+    <main>
+      <h1>User guide</h1>
+      <p>SystemCraft checks a cloud architecture before you build it. Draw the components, enter your traffic, and see whether the design passes, what it costs per month, and how fast it responds.</p>
+      
+      <h2>Get started</h2>
+      <ol>
+        <li>Open the app. It starts with an example. For your own design, choose <b>My designs → New design</b>: describe the system in words, or start with a blank canvas.</li>
+        <li>Add components with the menu at the top left. Drag from the right edge of one component to the next, in the order a request visits them.</li>
+        <li>Select the traffic figures beside the design name, and enter your normal rate, your peak, your budget and your latency limit.</li>
+        <li>Read the <b>Summary</b>. It updates with every change.</li>
+      </ol>
+      <p>You can also start from a file: <b>My designs → Import</b> reads Terraform plans, Compose files and AWS exports. The files stay in your browser.</p>
+      
+      <h2>Read the results</h2>
+      <table>
+        <tr><th scope="col">Result</th><th scope="col">Meaning</th></tr>
+        <tr><td><b>Passes</b></td><td>The design handles the peak, clears its queues in time, and stays within your budget and latency limit.</td></tr>
+        <tr><td><b>Fails</b></td><td>At least one check is not met. The Summary names it and suggests a fix.</td></tr>
+        <tr><td><b>Utilization</b></td><td>The share of a component's capacity in use at peak. Green is healthy, amber is near capacity, red is over capacity.</td></tr>
+        <tr><td><b>Estimated cost</b></td><td>Cost per month at list prices, without taxes, discounts or support plans.</td></tr>
+        <tr><td><b>Slowest route</b></td><td>The average latency along the slowest path that a request can take.</td></tr>
+      </table>
+      <p>Select any figure to see its formula and its inputs.</p>
+      
+      <h2>Improve a design</h2>
+      <ul>
+        <li><b>Scenarios</b> tests a change, such as more traffic, another size, another database or the loss of a component. Your design does not change until you apply the result.</li>
+        <li><b>Optimize</b> finds the lowest-cost design that passes, the most reliable design within a budget, or the problems in a system that you already run.</li>
+        <li><b>Stress test</b> raises the traffic on the canvas and shows which component reaches its limit first.</li>
+        <li><b>Compare</b> puts designs and saved versions side by side, and shows the cost on Azure and in other AWS regions.</li>
+        <li><b>Report</b> has the picture, the figures and the prices on one page, to print, save as PDF or share by link.</li>
+      </ul>
+      
+      <h2>Use the AI features</h2>
+      <p>The AI features are optional. Without a key, the same questions are answered by code, with less detail.</p>
+      <ol>
+        <li>Create a separate API key in the <a href="https://platform.claude.com/">Claude Console</a>, and give it a spend limit there. Anthropic bills you for its use.</li>
+        <li>In SystemCraft, open <b>AI settings</b> at the top right and enter the key. Choose <b>Test key</b>.</li>
+        <li>Set a daily limit. When it is reached, answers come from code until midnight UTC.</li>
+      </ol>
+      <p>The key stays in your browser. The server uses it for your request, and does not store or log it. Do not enter passwords or other secrets in questions or component names: they are sent to the AI provider.</p>
+      <p>The figures in an AI answer come from the engine, and are checked before you see them. The advice around them can still be wrong, so review it.</p>
+      
+      <h2>Questions</h2>
+      <p><b>How accurate are the figures?</b><br />They are estimates for comparing designs, not a quote. Capacity depends on your application. Load test one replica and enter its measured capacity, or use <b>Optimize → Review a running system → Calibrate from metrics</b>.</p>
+      <p><b>Why does my AWS bill differ?</b><br />A bill also has taxes, discounts, support plans and services that are not in the design. The line under the result lists what is included.</p>
+      <p><b>Where is my design stored?</b><br />In this browser, unless you sign in and save it for your team. Every design you make or change is listed under <b>My designs</b>. Use <b>Download all</b> there to keep a copy, and <b>Restore</b> to bring it back.</p>
+      <p><b>Is a shared link private?</b><br />The link contains the whole design. Anyone who has the link can open it.</p>
+    </main>
+    <footer>
+      <p><a href="/guide.html">User guide</a> <a href="/limits.html">Known limits</a> <a href="/privacy.html">Your data</a> <a href="/THIRD-PARTY-NOTICES.txt">Open source notices</a></p>
+      <p>SystemCraft is not affiliated with, or endorsed by, Amazon Web Services, Microsoft or Anthropic.</p>
+    </footer>
+  </body>
+</html>

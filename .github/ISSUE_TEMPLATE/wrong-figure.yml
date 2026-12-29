@@ -1,0 +1,17 @@
+name: An estimate differs from a real bill or measurement
+description: The most useful report we can get
+body:
+  - type: markdown
+    attributes:
+      value: "Round the figures or change the names if you like. The gap in percent is what matters. Do not attach a bill with an account number in it."
+  - type: textarea
+    id: gap
+    attributes: { label: The two figures, description: "For each service: what SystemCraft says, what AWS charged or your monitoring shows, and for which month and region" }
+    validations: { required: true }
+  - type: textarea
+    id: design
+    attributes: { label: The design, description: "The file from Download > Design file, or a description" }
+  - type: input
+    id: version
+    attributes: { label: Version and price date, description: "Both are at the end of a report" }
+    validations: { required: true }

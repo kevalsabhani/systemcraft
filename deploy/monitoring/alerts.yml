@@ -1,0 +1,39 @@
+# Prometheus alert rules for SystemCraft. Tested by alerts.test.yml:  promtool test rules deploy/monitoring/alerts.test.yml
+# The targets, and what to do about each alert: docs/OPERATIONS.md.
+groups:
+  - name: systemcraft
+    rules:
+      - alert: SystemCraftDown
+        expr: up{job="systemcraft"} == 0
+        for: 2m
+        labels: { severity: page }
+        annotations: { summary: "{{ $labels.instance }} does not answer." }
+      - alert: SystemCraftWrongFigures
+        expr: sum by (instance) (increase(systemcraft_http_requests_total{route="/healthz",status="5xx"}[5m])) > 0
+        labels: { severity: page }
+        annotations: { summary: "The Golden sample no longer gives its known result. Trust no figure; go back to the version before." }
+      - alert: SystemCraftServerErrors
+        expr: |
+          sum(rate(systemcraft_http_requests_total{status="5xx"}[10m])) / sum(rate(systemcraft_http_requests_total[10m])) >= 0.05
+          and sum(increase(systemcraft_http_requests_total[10m])) >= 20
+        for: 5m
+        labels: { severity: page }
+        annotations: { summary: "{{ $value | humanizePercentage }} of requests fail." }
+      - alert: SystemCraftSlow
+        expr: histogram_quantile(0.95, sum by (le) (rate(systemcraft_http_request_seconds_bucket{route="/api/engine/run"}[10m]))) > 0.3
+        for: 10m
+        labels: { severity: ticket }
+        annotations: { summary: "Engine runs take {{ $value | humanizeDuration }} at the 95th percentile; the target is 300 ms." }
+      - alert: SystemCraftAiFails
+        expr: |
+          sum(rate(systemcraft_llm_calls_total{outcome="error"}[15m])) / sum(rate(systemcraft_llm_calls_total[15m])) >= 0.5
+          and sum(increase(systemcraft_llm_calls_total[15m])) >= 4
+        labels: { severity: ticket }
+        annotations: { summary: "{{ $value | humanizePercentage }} of calls to the AI provider fail. Answers come from code meanwhile." }
+      - alert: SystemCraftAiRetries
+        expr: |
+          sum(increase(systemcraft_gate_checks_total{attempt="1",result="pass"}[1d])) / sum(increase(systemcraft_gate_checks_total{attempt="1"}[1d])) < 0.8
+          and sum(increase(systemcraft_gate_checks_total{attempt="1"}[1d])) >= 10
+        for: 1h
+        labels: { severity: ticket }
+        annotations: { summary: "Only {{ $value | humanizePercentage }} of AI drafts pass the gate at the first try. Each retry costs money." }

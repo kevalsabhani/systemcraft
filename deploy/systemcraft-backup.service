@@ -1,0 +1,13 @@
+[Unit]
+Description=Back up SystemCraft's data
+
+[Service]
+Type=oneshot
+ExecStart=/opt/systemcraft/deploy/backup.sh run
+# root runs it, so it gets no more of the machine than it needs
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true

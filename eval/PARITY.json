@@ -1,0 +1,180 @@
+{
+  "metric": "parity",
+  "fixtures": 28,
+  "identical": 28,
+  "pass": true,
+  "rows": [
+    {
+      "id": "F1-w1",
+      "node": "6ce0e4445b53e6654f8ac4c0b0ed2fc8d8b48a61f21250c8261407295b240bd4",
+      "chromium": "6ce0e4445b53e6654f8ac4c0b0ed2fc8d8b48a61f21250c8261407295b240bd4",
+      "same": true
+    },
+    {
+      "id": "F2a-w1-transfer",
+      "node": "d8d26ead823a640b22367dec7f58f5ac02ba87cb23483284e0fb063d81b8caad",
+      "chromium": "d8d26ead823a640b22367dec7f58f5ac02ba87cb23483284e0fb063d81b8caad",
+      "same": true
+    },
+    {
+      "id": "F2b-w1-10kb-transfer",
+      "node": "4cd3947f8d94c3393f5e8a588fdf521a7b931149fac5056a2c688a43328ca00d",
+      "chromium": "4cd3947f8d94c3393f5e8a588fdf521a7b931149fac5056a2c688a43328ca00d",
+      "same": true
+    },
+    {
+      "id": "F2c-w1-gateway",
+      "node": "fa90c9df45306996b59ea4466d129417feaee0fc105914d3cc6895f0994240c1",
+      "chromium": "fa90c9df45306996b59ea4466d129417feaee0fc105914d3cc6895f0994240c1",
+      "same": true
+    },
+    {
+      "id": "F3a-surge3-unscaled",
+      "node": "e3b8661861c4d08eea2962d5f5b1113a8fe23e17f2338458213907871adcb6b6",
+      "chromium": "e3b8661861c4d08eea2962d5f5b1113a8fe23e17f2338458213907871adcb6b6",
+      "same": true
+    },
+    {
+      "id": "F3b-surge3-scaled",
+      "node": "dc2722e4cbe0ed2a1769afe839b9dc809a0203711e9f3a996d8782b187a6a3f0",
+      "chromium": "dc2722e4cbe0ed2a1769afe839b9dc809a0203711e9f3a996d8782b187a6a3f0",
+      "same": true
+    },
+    {
+      "id": "F3c-vertical-sql-large",
+      "node": "9620ceca4f7ac1d52a414c67d171908db958d31180b29141618d853add44eb40",
+      "chromium": "9620ceca4f7ac1d52a414c67d171908db958d31180b29141618d853add44eb40",
+      "same": true
+    },
+    {
+      "id": "F3d-horizontal-sql-small-3",
+      "node": "8fa7362680406dc7fb42af31579fa30bc3061e552c574ee9faa467577b8b360e",
+      "chromium": "8fa7362680406dc7fb42af31579fa30bc3061e552c574ee9faa467577b8b360e",
+      "same": true
+    },
+    {
+      "id": "F3e-sql-medium-3",
+      "node": "4218d1c20bd1735d7eb9584cf74ca1fd4e27ea305466477a5d1efb29b4b1aaf8",
+      "chromium": "4218d1c20bd1735d7eb9584cf74ca1fd4e27ea305466477a5d1efb29b4b1aaf8",
+      "same": true
+    },
+    {
+      "id": "F4-read-replica",
+      "node": "08280ba0fd19a3d48db0e0e29957b09e1b804b529191786753d97c89e1929094",
+      "chromium": "08280ba0fd19a3d48db0e0e29957b09e1b804b529191786753d97c89e1929094",
+      "same": true
+    },
+    {
+      "id": "F5-nosql-swap",
+      "node": "bea8ccd29af42ec86d7afadfc42df1cd5dbc908d2cc3abc4c15d48a342a02fbd",
+      "chromium": "bea8ccd29af42ec86d7afadfc42df1cd5dbc908d2cc3abc4c15d48a342a02fbd",
+      "same": true
+    },
+    {
+      "id": "F6a-queue-5x",
+      "node": "7c7568265c51d82f68ed97591cfef9b5b25c27aa17543f1b1f903a14b54e215c",
+      "chromium": "7c7568265c51d82f68ed97591cfef9b5b25c27aa17543f1b1f903a14b54e215c",
+      "same": true
+    },
+    {
+      "id": "F6b-no-queue-5x",
+      "node": "420a4f787348bbfe2f6444e12d3943790f512df08284e98e40aacb07e171bc8f",
+      "chromium": "420a4f787348bbfe2f6444e12d3943790f512df08284e98e40aacb07e171bc8f",
+      "same": true
+    },
+    {
+      "id": "F7-window-20",
+      "node": "5d1ffe6654838d3c618d2a02d50ddfc25318fdf2267351718b29b8a2d868856b",
+      "chromium": "5d1ffe6654838d3c618d2a02d50ddfc25318fdf2267351718b29b8a2d868856b",
+      "same": true
+    },
+    {
+      "id": "F8-flash-nosql",
+      "node": "ebc57529145c001a220f818f139b6937da37bf62d7d01665f9763863dd5d64a9",
+      "chromium": "ebc57529145c001a220f818f139b6937da37bf62d7d01665f9763863dd5d64a9",
+      "same": true
+    },
+    {
+      "id": "F8b-flash-nosql-transfer",
+      "node": "83da4b266f396d5c21fc12762222d4dcf6ec534d7cba82deeb7d643c73a86cdf",
+      "chromium": "83da4b266f396d5c21fc12762222d4dcf6ec534d7cba82deeb7d643c73a86cdf",
+      "same": true
+    },
+    {
+      "id": "F9-sample3",
+      "node": "6a818bef89cfec4b51399a514045fb4e3adadc42c91ee08d26c26c2f077eb6f9",
+      "chromium": "6a818bef89cfec4b51399a514045fb4e3adadc42c91ee08d26c26c2f077eb6f9",
+      "same": true
+    },
+    {
+      "id": "F10-sample3-100ms",
+      "node": "a4bb90fad43cb8c24b6cfaa2acb0cee448aa5730091bf60b86e9a87b36982256",
+      "chromium": "a4bb90fad43cb8c24b6cfaa2acb0cee448aa5730091bf60b86e9a87b36982256",
+      "same": true
+    },
+    {
+      "id": "F11-sample2",
+      "node": "dbb91b0219d9e1c33a387304635f3b44458e4e6ddb907bfb5ecfe6ce6bfe6c42",
+      "chromium": "dbb91b0219d9e1c33a387304635f3b44458e4e6ddb907bfb5ecfe6ce6bfe6c42",
+      "same": true
+    },
+    {
+      "id": "F12-diagnostics",
+      "node": "6d02f565259e20964c43b3b394381441cf604b48ae1ae8aeb3f6458b0c7f4896",
+      "chromium": "6d02f565259e20964c43b3b394381441cf604b48ae1ae8aeb3f6458b0c7f4896",
+      "same": true
+    },
+    {
+      "id": "V1-cache-aside",
+      "node": "547c5cb067561678e257caf3eddaf5a9ed1ee5ed5169d23146cdb3fda7b2b3fa",
+      "chromium": "547c5cb067561678e257caf3eddaf5a9ed1ee5ed5169d23146cdb3fda7b2b3fa",
+      "same": true
+    },
+    {
+      "id": "V2-empty",
+      "node": "",
+      "chromium": "",
+      "same": true
+    },
+    {
+      "id": "V3-zero-rps",
+      "node": "64e42e0771a8e9e54be954cbd48c7289a80b52a7cdba322c55dd8499a1ea7f97",
+      "chromium": "64e42e0771a8e9e54be954cbd48c7289a80b52a7cdba322c55dd8499a1ea7f97",
+      "same": true
+    },
+    {
+      "id": "V4-async-without-queue",
+      "node": "6d869783f2522f7777979368d73d551e6ebf745716279bc5cc8c0fbf2039dd4a",
+      "chromium": "6d869783f2522f7777979368d73d551e6ebf745716279bc5cc8c0fbf2039dd4a",
+      "same": true
+    },
+    {
+      "id": "V5-queue-without-consumer",
+      "node": "249a1193db6bd99a2c3bce39081073fe0763be465c008aabe32dbd0c055e93ee",
+      "chromium": "249a1193db6bd99a2c3bce39081073fe0763be465c008aabe32dbd0c055e93ee",
+      "same": true
+    },
+    {
+      "id": "V5b-edge-from-sink",
+      "node": "370e1daab61e22f05cc2189a51b92a0c1cc43cb0d26240fc83c327b7f2892df6",
+      "chromium": "370e1daab61e22f05cc2189a51b92a0c1cc43cb0d26240fc83c327b7f2892df6",
+      "same": true
+    },
+    {
+      "id": "V6-invalid",
+      "node": "",
+      "chromium": "",
+      "same": true
+    },
+    {
+      "id": "V7-legacy-v1-design",
+      "node": "67a9bff94902a4130b5be817cf903f07e90b31c1582dc8ad99c9572b6b8393a9",
+      "chromium": "67a9bff94902a4130b5be817cf903f07e90b31c1582dc8ad99c9572b6b8393a9",
+      "same": true
+    }
+  ],
+  "measuredAt": "2026-12-24T02:45:44.967Z",
+  "engineVersion": "engine-2.3.0",
+  "node": "v24.14.1",
+  "chromium": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36"
+}

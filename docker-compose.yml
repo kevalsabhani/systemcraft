@@ -1,0 +1,33 @@
+# One command, no key needed: docker compose up -d, then open http://localhost:8080/
+# The image runs the tests and the eval while it builds. People add their own AI key in the page;
+# without one, AI answers come from code and everything else works the same.
+# Optional, from your shell or a .env file next to this one:
+#   SYSTEMCRAFT_PORT   host port (default 8080)
+#   SYSTEMCRAFT_BIND   address it listens on (default 127.0.0.1, this machine only; 0.0.0.0 opens it to the network)
+#   LIVE_AI            "off" stops every call to the AI provider (default on)
+#   ANTHROPIC_BASE_URL and LLM_MODEL, for a gateway of your own (see deploy/systemcraft.env.example)
+services:
+  systemcraft:
+    build: .
+    pull_policy: build # it is made here, never fetched
+    image: ${SYSTEMCRAFT_IMAGE:-systemcraft:local}
+    ports:
+      - "${SYSTEMCRAFT_BIND:-127.0.0.1}:${SYSTEMCRAFT_PORT:-8080}:8080"
+    environment:
+      LIVE_AI: ${LIVE_AI:-on}
+      ANTHROPIC_BASE_URL: ${ANTHROPIC_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_FALLBACKS: ${LLM_FALLBACKS:-on}
+    volumes:
+      - systemcraft-data:/data
+    healthcheck:
+      # /healthz runs the Golden sample inside the server and answers 200 only when it matches
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  systemcraft-data:

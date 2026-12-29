@@ -1,0 +1,110 @@
+{
+  "architecture": {
+    "id": "sample-w1",
+    "name": "Sample 1: experience-booking marketplace (W1)",
+    "profile": "standard",
+    "priceBookVersion": "organizer-v1",
+    "capacityModelVersion": "capmodel-v2",
+    "workload": {
+      "rps": 1000,
+      "readRatio": 0.8,
+      "avgPayloadKB": 2
+    },
+    "constraints": {
+      "budgetMonthlyUSD": 1500,
+      "maxLatencyMs": null
+    },
+    "nodes": [
+      {
+        "id": "lb1",
+        "type": "load_balancer",
+        "label": "Public load balancer",
+        "tier": {
+          "instanceSize": "lb.small",
+          "replicas": 2
+        },
+        "config": {},
+        "position": {
+          "x": 0,
+          "y": 150
+        }
+      },
+      {
+        "id": "api1",
+        "type": "compute",
+        "label": "Booking API",
+        "tier": {
+          "instanceSize": "compute.small",
+          "replicas": 5
+        },
+        "config": {},
+        "position": {
+          "x": 260,
+          "y": 150
+        }
+      },
+      {
+        "id": "cache1",
+        "type": "memory_cache",
+        "label": "Package catalogue cache",
+        "tier": {
+          "instanceSize": "cache.small",
+          "replicas": 1
+        },
+        "config": {
+          "cacheHitRatio": 0.75
+        },
+        "position": {
+          "x": 520,
+          "y": 40
+        }
+      },
+      {
+        "id": "db1",
+        "type": "relational_db",
+        "label": "Bookings database",
+        "tier": {
+          "instanceSize": "sql.small",
+          "replicas": 1
+        },
+        "config": {
+          "storageGb": 100
+        },
+        "position": {
+          "x": 780,
+          "y": 150
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "lb1",
+        "to": "api1",
+        "mode": "sync",
+        "traffic": "both",
+        "ratio": 1
+      },
+      {
+        "from": "api1",
+        "to": "cache1",
+        "mode": "sync",
+        "traffic": "read",
+        "ratio": 1
+      },
+      {
+        "from": "cache1",
+        "to": "db1",
+        "mode": "sync",
+        "traffic": "read",
+        "ratio": 1
+      },
+      {
+        "from": "api1",
+        "to": "db1",
+        "mode": "sync",
+        "traffic": "write",
+        "ratio": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+[Unit]
+Description=Check SystemCraft and report problems
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/systemcraft/alerts.env
+Environment=HEALTH_URL=http://127.0.0.1:8080
+Environment=RESTART_UNIT=systemcraft.service
+ExecStart=/opt/systemcraft/deploy/healthcheck.sh
+# a problem is reported, not a failed unit
+SuccessExitStatus=1
+# root runs it, so it gets no more of the machine than it needs
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true

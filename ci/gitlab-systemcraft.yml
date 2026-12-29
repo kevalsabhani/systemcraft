@@ -1,0 +1,48 @@
+# Checks an architecture design on every merge request that changes it, and comments with the result.
+#
+#   include:
+#     - project: <group>/systemcraft
+#       file: ci/gitlab-systemcraft.yml
+#   systemcraft:
+#     variables:
+#       SYSTEMCRAFT_DESIGN: architecture/design.json
+#       SYSTEMCRAFT_ARGS: "--budget 2000 --max-latency 250 --max-cost-increase 20"
+#
+# To comment on the merge request, add a masked CI variable SYSTEMCRAFT_GITLAB_TOKEN with a project access token (scope
+# api, role Reporter). Without it the report is only in the job's log and artifacts. No design leaves your GitLab.
+systemcraft:
+  image: node:24-bookworm-slim
+  variables:
+    SYSTEMCRAFT_DESIGN: design.json
+    SYSTEMCRAFT_ARGS: ""
+    # where the single-file command line is: systemcraft.cjs of a release of the SystemCraft project
+    SYSTEMCRAFT_CLI_URL: ""
+    GIT_DEPTH: "0"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: ["**/*.json"]
+  script:
+    - test -n "$SYSTEMCRAFT_CLI_URL" || { echo "Set SYSTEMCRAFT_CLI_URL to the address of systemcraft.cjs"; exit 2; }
+    - node -e 'fetch(process.env.SYSTEMCRAFT_CLI_URL).then(async r => { if (!r.ok) throw new Error("HTTP " + r.status); require("fs").writeFileSync("/tmp/systemcraft.cjs", Buffer.from(await r.arrayBuffer())); }).catch(e => { console.error(e.message); process.exit(2); })'
+    - apt-get update -qq && apt-get install -yqq git >/dev/null
+    - git show "$CI_MERGE_REQUEST_DIFF_BASE_SHA:$SYSTEMCRAFT_DESIGN" > /tmp/before.json 2>/dev/null && BASE=/tmp/before.json || BASE=""
+    - CODE=0; node /tmp/systemcraft.cjs check "$SYSTEMCRAFT_DESIGN" --baseline "$BASE" $SYSTEMCRAFT_ARGS > systemcraft.md || CODE=$?
+    - cat systemcraft.md
+    - |
+      if [ -n "${SYSTEMCRAFT_GITLAB_TOKEN:-}" ] && [ "$CODE" -lt 2 ]; then
+        node -e '
+          const { CI_API_V4_URL: api, CI_PROJECT_ID: p, CI_MERGE_REQUEST_IID: mr, SYSTEMCRAFT_GITLAB_TOKEN: token } = process.env;
+          const mark = "<!-- systemcraft -->", body = mark + "\n" + require("fs").readFileSync("systemcraft.md", "utf8");
+          const url = `${api}/projects/${p}/merge_requests/${mr}/notes`, headers = { "PRIVATE-TOKEN": token, "content-type": "application/json" };
+          (async () => {
+            // one comment, kept up to date
+            const old = (await (await fetch(url + "?per_page=100", { headers })).json()).find((n) => n.body.startsWith(mark));
+            const r = await fetch(old ? `${url}/${old.id}` : url, { method: old ? "PUT" : "POST", headers, body: JSON.stringify({ body }) });
+            if (!r.ok) console.error("could not comment: HTTP " + r.status);
+          })().catch((e) => console.error("could not comment: " + e.message));'
+      fi
+    - exit $CODE
+  artifacts:
+    when: always
+    paths: [systemcraft.md]
+    expire_in: 4 weeks

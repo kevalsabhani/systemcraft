@@ -1,0 +1,79 @@
+# A tag such as v1.0.0-beta.1 makes a release: the files of scripts/release.sh and a container image, all signed by GitHub
+# as built here from that commit. The release stays a draft until a maintainer has looked at it and publishes it.
+name: release
+on:
+  push: { tags: ["v*"] }
+permissions: { contents: read }
+concurrency: { group: "release-${{ github.ref }}" }
+jobs:
+  # runs the project's own code and its packages, so it may not write anything
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs: { version: "${{ steps.version.outputs.version }}" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - name: The tag, the version and main agree
+        id: version
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "::error::The tag is $GITHUB_REF_NAME, but package.json has $version"; exit 1; }
+          git merge-base --is-ancestor HEAD origin/main || { echo "::error::This commit is not on main"; exit 1; }
+          grep -qF "systemcraft:$version" README.md || { echo "::error::The docker run line in README.md has another version"; exit 1; }
+          if grep -nE 'OWNER/systemcraft|demo\.example\.com' README.md DEPLOY.md; then echo "::error::Example addresses are left, see docs/RELEASING.md"; exit 1; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - run: bash scripts/release.sh release
+      - name: The image, which runs the tests and the eval while it builds
+        run: |
+          docker build -q -t systemcraft:release .
+          docker run -d --name try -p 8080:8080 systemcraft:release
+          curl -sSf --retry 20 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/healthz
+          docker save systemcraft:release | gzip > image.tar.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: release, path: "release/\nimage.tar.gz", retention-days: 5, if-no-files-found: error }
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write, packages: write, id-token: write, attestations: write, artifact-metadata: write }
+    env: { VERSION: "${{ needs.build.outputs.version }}" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: release, path: files }
+      - name: Push the image
+        id: image
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          (cd files/release && sha256sum -c SHA256SUMS)
+          name="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker load -i files/image.tar.gz
+          docker tag systemcraft:release "$name:$VERSION"
+          docker push "$name:$VERSION"
+          digest=$(docker inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$name:$VERSION" | sed -n "s#^$name@##p" | head -n1)
+          [ -n "$digest" ] || { echo "::error::The image has no digest"; exit 1; }
+          echo "name=$name" >> "$GITHUB_OUTPUT"; echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - name: Sign the files
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with: { subject-checksums: files/release/SHA256SUMS }
+      - name: Sign the image
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with: { subject-name: "${{ steps.image.outputs.name }}", subject-digest: "${{ steps.image.outputs.digest }}", push-to-registry: true }
+      - name: Tie the parts list to the image
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with: { subject-name: "${{ steps.image.outputs.name }}", subject-digest: "${{ steps.image.outputs.digest }}", sbom-path: "files/release/systemcraft-${{ needs.build.outputs.version }}.cdx.json", push-to-registry: true }
+      - name: Draft the release
+        env: { GH_TOKEN: "${{ github.token }}", IMAGE: "${{ steps.image.outputs.name }}@${{ steps.image.outputs.digest }}" }
+        run: |
+          # this version's part of the changelog
+          awk -v v="## $VERSION" 'index($0, "## ") == 1 { on = (index($0, v " ") == 1 || $0 == v) ; next } on' CHANGELOG.md > notes.md
+          [ -s notes.md ] || { echo "::error::CHANGELOG.md says nothing about $VERSION"; exit 1; }
+          printf '\n**Container image:** `%s`\n\nHow to check where these files come from: [DEPLOY.md](https://github.com/%s/blob/v%s/DEPLOY.md#check-what-you-downloaded).\n' "$IMAGE" "$GITHUB_REPOSITORY" "$VERSION" >> notes.md
+          pre=(); case "$VERSION" in *-*) pre=(--prerelease) ;; esac
+          gh release create "v$VERSION" --draft --verify-tag --title "SystemCraft $VERSION" --notes-file notes.md "${pre[@]}" files/release/*

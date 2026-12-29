@@ -1,0 +1,16 @@
+{
+  "metric": "edit speed",
+  "design": "generated50 (50 nodes)",
+  "cpu_slowdown": 1,
+  "changes": 50,
+  "measured": 50,
+  "p50_ms": 12.5,
+  "p95_ms": 19.5,
+  "max_ms": 26.4,
+  "target_p95_ms": 100,
+  "pass": true,
+  "errors": [],
+  "measuredAt": "2026-12-24T02:45:43.319Z",
+  "engineVersion": "engine-2.3.0",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36"
+}

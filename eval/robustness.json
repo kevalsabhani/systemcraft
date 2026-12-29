@@ -1,0 +1,86 @@
+{
+  "key": "trials=200 spread=0.4",
+  "engineVersion": "engine-2.3.0",
+  "rows": [
+    {
+      "question": "w1: verdict at its own workload",
+      "answer": "FEASIBLE (busiest direct load 80%)",
+      "agreementPct": 52
+    },
+    {
+      "question": "w1: resizing alone survives 3× today's peak (3× normal)",
+      "answer": "true",
+      "agreementPct": 100
+    },
+    {
+      "question": "w1: the same components need resizing at 3×",
+      "answer": "api1+db1+lb1",
+      "agreementPct": 100
+    },
+    {
+      "question": "pipeline: verdict at its own workload",
+      "answer": "FEASIBLE (busiest direct load 91%)",
+      "agreementPct": 23
+    },
+    {
+      "question": "pipeline: resizing alone survives 3× today's peak (15× normal)",
+      "answer": "true",
+      "agreementPct": 69
+    },
+    {
+      "question": "pipeline: the same components need resizing at 15×",
+      "answer": "api1+api2+broker1+db1+lb1",
+      "agreementPct": 69
+    },
+    {
+      "question": "saas: verdict at its own workload",
+      "answer": "FEASIBLE (busiest direct load 80%)",
+      "agreementPct": 66
+    },
+    {
+      "question": "saas: resizing alone survives 3× today's peak (9× normal)",
+      "answer": "true",
+      "agreementPct": 100
+    },
+    {
+      "question": "saas: the same components need resizing at 9×",
+      "answer": "api1+db1",
+      "agreementPct": 64
+    },
+    {
+      "question": "flash-sale: verdict at its own workload",
+      "answer": "INFEASIBLE (busiest direct load 1600%)",
+      "agreementPct": 100
+    },
+    {
+      "question": "flash-sale: resizing alone survives 3× today's peak (30× normal)",
+      "answer": "false",
+      "agreementPct": 100
+    },
+    {
+      "question": "flash-sale: the same components need resizing at 30×",
+      "answer": "none",
+      "agreementPct": 100
+    },
+    {
+      "question": "w1-cache-aside: verdict at its own workload",
+      "answer": "FEASIBLE (busiest direct load 80%)",
+      "agreementPct": 52
+    },
+    {
+      "question": "w1-cache-aside: resizing alone survives 3× today's peak (3× normal)",
+      "answer": "true",
+      "agreementPct": 100
+    },
+    {
+      "question": "w1-cache-aside: the same components need resizing at 3×",
+      "answer": "api1+db1+lb1",
+      "agreementPct": 100
+    },
+    {
+      "question": "w1 at 3×: keep the relational DB or move to NoSQL",
+      "answer": "keep relational",
+      "agreementPct": 100
+    }
+  ]
+}

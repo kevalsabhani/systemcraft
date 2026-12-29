@@ -1,0 +1,60 @@
+# Twice a month: reads the public AWS and Azure price lists again and opens a pull request with what it found, also when
+# no price moved, as the day of the last check is shown beside every cost. Nothing changes until someone merges it.
+# It needs no secret. In the repository's settings, under Actions > General, allow GitHub Actions to create pull requests.
+name: prices
+on:
+  schedule: [{ cron: "0 6 1,15 * *" }]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: { group: prices }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false } # only the last step may push
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --ignore-scripts
+      - name: Read the price lists
+        run: |
+          set -o pipefail
+          out="$RUNNER_TEMP"
+          npx tsx scripts/example-costs.ts > "$out/before.md"
+          npm run --silent prices -- --write | tee "$out/prices.txt"
+          npm run --silent prices:regions -- --write | tee "$out/regions.txt"
+          npx tsx scripts/example-costs.ts > "$out/after.md"
+      - name: Run the checks on the new prices
+        run: |
+          {
+            for c in "typecheck" "test" "eval"; do
+              if npm run --silent "$c" > "$RUNNER_TEMP/$c.log" 2>&1; then echo "- \`npm run $c\`: passes"; else echo "- \`npm run $c\`: **fails**. Figures in the tests and documents may need the new prices."; fi
+            done
+          } | tee "$RUNNER_TEMP/checks.md"
+          git checkout -- eval
+      - name: Open or update the pull request
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          out="$RUNNER_TEMP"; day=$(date -u +%F)
+          {
+            echo "The public price lists, read on $day. Check a changed price on the service's own pricing page before merging."
+            echo; echo '```'; cat "$out/prices.txt" "$out/regions.txt"; echo '```'
+            echo; echo "**The examples before**"; echo; cat "$out/before.md"
+            echo; echo "**and after**"; echo; cat "$out/after.md"
+            echo; echo "**Checks**"; echo; cat "$out/checks.md"
+          } > "$out/body.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B prices-update
+          git add packages/knowledge/src/aws-prices.json packages/knowledge/src/azure-prices.json packages/knowledge/src/aws-regions.json
+          git commit -m "Check prices on $day"
+          gh auth setup-git
+          git push --force origin prices-update
+          if [ -n "$(gh pr list --head prices-update --state open --json number --jq '.[].number')" ]; then
+            gh pr edit prices-update --title "Prices checked on $day" --body-file "$out/body.md"
+          else
+            gh pr create --head prices-update --title "Prices checked on $day" --body-file "$out/body.md"
+          fi

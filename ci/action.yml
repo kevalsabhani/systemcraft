@@ -1,0 +1,36 @@
+# GitHub Action. Take systemcraft-github-action.zip from a release, or build it with npm run release, and put its two
+# files in a repository of your own. Then:
+#
+#   permissions: { contents: read, pull-requests: write }
+#   steps:
+#     - uses: actions/checkout@v4
+#       with: { fetch-depth: 0 }
+#     - uses: <owner>/<repository>@v1
+#       with: { design: architecture/design.json, args: "--budget 2000 --max-latency 250" }
+name: SystemCraft architecture check
+description: Fails a pull request whose architecture design breaks its cost, latency or capacity limits
+inputs:
+  design: { description: The design file, required: true }
+  args: { description: More arguments for "systemcraft check", default: "" }
+  token: { description: Token used to comment, default: "${{ github.token }}" }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        DESIGN: ${{ inputs.design }}
+        ARGS: ${{ inputs.args }}
+        GH_TOKEN: ${{ inputs.token }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        PR: ${{ github.event.pull_request.number }}
+        CLI: ${{ github.action_path }}/systemcraft.cjs
+      run: |
+        # a new design has nothing to compare with: then the baseline is empty
+        before=""
+        if [ -n "$BASE_SHA" ] && git show "$BASE_SHA:$DESIGN" > "$RUNNER_TEMP/before.json" 2>/dev/null; then before="$RUNNER_TEMP/before.json"; fi
+        code=0
+        # ARGS is several words on purpose
+        node "$CLI" check "$DESIGN" --baseline "$before" $ARGS > "$RUNNER_TEMP/systemcraft.md" || code=$?
+        cat "$RUNNER_TEMP/systemcraft.md" | tee -a "$GITHUB_STEP_SUMMARY"
+        if [ -n "$PR" ] && [ "$code" -lt 2 ]; then gh pr comment "$PR" --body-file "$RUNNER_TEMP/systemcraft.md" --edit-last --create-if-none || echo "could not comment"; fi
+        exit "$code"

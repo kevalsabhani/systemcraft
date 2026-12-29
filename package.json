@@ -1,0 +1,52 @@
+{
+  "name": "systemcraft",
+  "version": "1.0.0-beta.1",
+  "private": true,
+  "license": "MIT",
+  "description": "SystemCraft: draw a cloud system, and see what it carries, what it costs and what breaks first",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "packages/knowledge",
+    "packages/engine",
+    "packages/integrations",
+    "packages/orchestrator",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "gen:pricebook": "tsx packages/knowledge/scripts/gen-pricebook.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "eval": "tsx eval/run-eval.ts",
+    "eval:ai": "tsx eval/ai-eval.ts",
+    "build:web": "npm run build -w apps/web",
+    "build:server": "node packages/orchestrator/build.mjs",
+    "build:cli": "esbuild packages/integrations/src/bin.ts --bundle --platform=node --target=node22 --format=cjs --minify --outfile=dist/systemcraft.cjs && node -e \"require('fs').copyFileSync('apps/web/public/THIRD-PARTY-NOTICES.txt', 'dist/THIRD-PARTY-NOTICES.txt')\"",
+    "release": "bash scripts/release.sh",
+    "build": "npm run build:web && npm run build:server && npm run build:cli",
+    "start": "node dist/server.js",
+    "dev:server": "tsx watch packages/orchestrator/src/main.ts",
+    "dev:web": "npm run dev -w apps/web",
+    "reliability": "tsx eval/robustness.ts",
+    "prices": "tsx scripts/update-prices.ts",
+    "prices:regions": "tsx scripts/update-regions.ts",
+    "notices": "tsx scripts/notices.ts",
+    "perf": "tsx eval/perf.ts",
+    "e2e:edit-speed": "tsx e2e/edit-speed.mjs",
+    "e2e:parity": "tsx e2e/parity.mjs eval/PARITY.json",
+    "check:clean-start": "bash scripts/clean-start-check.sh"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "@types/node": "^22.10.0",
+    "axe-core": "4.14.1",
+    "esbuild": "^0.25.0",
+    "fast-check": "^4.1.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.12"
+  }
+}

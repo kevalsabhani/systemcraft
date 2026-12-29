@@ -1,0 +1,430 @@
+{
+  "region": "us-east-1",
+  "checkedOn": "2026-12-24",
+  "prices": {
+    "sql.storage": {
+      "price": "0.115",
+      "since": "2026-12-23"
+    },
+    "nosql.read": {
+      "price": "0.125",
+      "since": "2026-12-23"
+    },
+    "nosql.write": {
+      "price": "0.625",
+      "since": "2026-12-23"
+    },
+    "objectstore": {
+      "price": "0.023",
+      "since": "2026-12-23"
+    },
+    "alb.hour": {
+      "price": "0.0225",
+      "since": "2026-12-23"
+    },
+    "alb.lcu": {
+      "price": "0.008",
+      "since": "2026-12-23"
+    },
+    "objectstore.read": {
+      "price": "0.40",
+      "since": "2026-12-23"
+    },
+    "objectstore.write": {
+      "price": "5.00",
+      "since": "2026-12-23"
+    },
+    "cdn.request": {
+      "price": "1.00",
+      "since": "2026-12-23"
+    },
+    "logs.ingest": {
+      "price": "0.50",
+      "since": "2026-12-23"
+    },
+    "zone.transfer": {
+      "price": "0.01",
+      "since": "2026-12-23"
+    },
+    "pooler": {
+      "price": "0.015",
+      "since": "2026-12-23"
+    },
+    "sql.cpu_credit": {
+      "price": "0.075",
+      "since": "2026-12-23"
+    },
+    "vm.t3.cpu_credit": {
+      "price": "0.05",
+      "since": "2026-12-23"
+    },
+    "vm.t4g.cpu_credit": {
+      "price": "0.04",
+      "since": "2026-12-23"
+    },
+    "egress.1": {
+      "price": "0.09",
+      "since": "2026-12-23"
+    },
+    "egress.2": {
+      "price": "0.085",
+      "since": "2026-12-23"
+    },
+    "egress.3": {
+      "price": "0.07",
+      "since": "2026-12-23"
+    },
+    "egress.4": {
+      "price": "0.05",
+      "since": "2026-12-23"
+    },
+    "cdn.1": {
+      "price": "0.085",
+      "since": "2026-12-23"
+    },
+    "cdn.2": {
+      "price": "0.08",
+      "since": "2026-12-23"
+    },
+    "cdn.3": {
+      "price": "0.06",
+      "since": "2026-12-23"
+    },
+    "cdn.4": {
+      "price": "0.04",
+      "since": "2026-12-23"
+    },
+    "workflow": {
+      "price": "0.025",
+      "since": "2026-12-23"
+    },
+    "nat.data": {
+      "price": "0.045",
+      "since": "2026-12-23"
+    },
+    "auth": {
+      "price": "0.015",
+      "since": "2026-12-23"
+    },
+    "warehouse": {
+      "price": "0.375",
+      "since": "2026-12-23"
+    },
+    "function.gb_second": {
+      "price": "0.0000166667",
+      "since": "2026-12-23"
+    },
+    "stream.put": {
+      "price": "0.014",
+      "since": "2026-12-23"
+    },
+    "events": {
+      "price": "1",
+      "since": "2026-12-23"
+    },
+    "docdb.medium": {
+      "price": "55.2318",
+      "since": "2026-12-23"
+    },
+    "docdb.large": {
+      "price": "192.0995",
+      "since": "2026-12-23"
+    },
+    "docdb.xlarge": {
+      "price": "384.199",
+      "since": "2026-12-23"
+    },
+    "docdb.storage": {
+      "price": "0.1",
+      "since": "2026-12-23"
+    },
+    "docdb.io": {
+      "price": "0.2",
+      "since": "2026-12-23"
+    },
+    "docdb.cpu_credit": {
+      "price": "0.09",
+      "since": "2026-12-23"
+    },
+    "files": {
+      "price": "0.3",
+      "since": "2026-12-23"
+    },
+    "files.read": {
+      "price": "0.03",
+      "since": "2026-12-23"
+    },
+    "files.write": {
+      "price": "0.06",
+      "since": "2026-12-23"
+    },
+    "vectors.ocu": {
+      "price": "175.2",
+      "since": "2026-12-23"
+    },
+    "vectors.storage": {
+      "price": "0.024",
+      "since": "2026-12-23"
+    },
+    "warehouse.storage": {
+      "price": "0.024",
+      "since": "2026-12-23"
+    },
+    "model.micro": {
+      "price": "0.035",
+      "since": "2026-12-23"
+    },
+    "model.micro.out": {
+      "price": "0.14",
+      "since": "2026-12-23"
+    },
+    "model.lite": {
+      "price": "0.06",
+      "since": "2026-12-23"
+    },
+    "model.lite.out": {
+      "price": "0.24",
+      "since": "2026-12-23"
+    },
+    "model.pro": {
+      "price": "0.8",
+      "since": "2026-12-23"
+    },
+    "model.pro.out": {
+      "price": "3.2",
+      "since": "2026-12-23"
+    },
+    "compute.small": {
+      "price": "36.04",
+      "since": "2026-12-17"
+    },
+    "compute.medium": {
+      "price": "72.08",
+      "since": "2026-12-17"
+    },
+    "compute.large": {
+      "price": "144.16",
+      "since": "2026-12-17"
+    },
+    "function": {
+      "price": "1.03",
+      "since": "2026-12-17"
+    },
+    "worker": {
+      "price": "72.08",
+      "since": "2026-12-17"
+    },
+    "batch": {
+      "price": "0.10",
+      "since": "2026-12-17"
+    },
+    "scheduler": {
+      "price": "1.00",
+      "since": "2026-12-17"
+    },
+    "apigw.tier1": {
+      "price": "1.00",
+      "since": "2026-12-17"
+    },
+    "apigw.tier2": {
+      "price": "0.90",
+      "since": "2026-12-17"
+    },
+    "websocket": {
+      "price": "1.00",
+      "since": "2026-12-17"
+    },
+    "sql.small": {
+      "price": "47.45",
+      "since": "2026-12-17"
+    },
+    "sql.medium": {
+      "price": "122.64",
+      "since": "2026-12-17"
+    },
+    "sql.large": {
+      "price": "246.01",
+      "since": "2026-12-17"
+    },
+    "sql.replica": {
+      "price": "122.64",
+      "since": "2026-12-17"
+    },
+    "nosql.storage": {
+      "price": "0.25",
+      "since": "2026-12-17"
+    },
+    "cache.small": {
+      "price": "37.96",
+      "since": "2026-12-17"
+    },
+    "cache.medium": {
+      "price": "92.27",
+      "since": "2026-12-17"
+    },
+    "cache.large": {
+      "price": "127.90",
+      "since": "2026-12-17"
+    },
+    "broker.small": {
+      "price": "33.29",
+      "since": "2026-12-17"
+    },
+    "broker.medium": {
+      "price": "148.92",
+      "since": "2026-12-17"
+    },
+    "broker.large": {
+      "price": "297.84",
+      "since": "2026-12-17"
+    },
+    "queue": {
+      "price": "0.40",
+      "since": "2026-12-17"
+    },
+    "dlq": {
+      "price": "0.40",
+      "since": "2026-12-17"
+    },
+    "pubsub": {
+      "price": "0.50",
+      "since": "2026-12-17"
+    },
+    "stream": {
+      "price": "10.95",
+      "since": "2026-12-17"
+    },
+    "etl": {
+      "price": "0.44",
+      "since": "2026-12-17"
+    },
+    "search": {
+      "price": "82.49",
+      "since": "2026-12-17"
+    },
+    "dns.zone": {
+      "price": "0.50",
+      "since": "2026-12-17"
+    },
+    "dns.query": {
+      "price": "0.40",
+      "since": "2026-12-17"
+    },
+    "waf.acl": {
+      "price": "5.00",
+      "since": "2026-12-17"
+    },
+    "waf.rule": {
+      "price": "1.00",
+      "since": "2026-12-17"
+    },
+    "waf.request": {
+      "price": "0.60",
+      "since": "2026-12-17"
+    },
+    "email": {
+      "price": "0.10",
+      "since": "2026-12-17"
+    },
+    "secrets": {
+      "price": "0.40",
+      "since": "2026-12-17"
+    },
+    "logging": {
+      "price": "0.50",
+      "since": "2026-12-17"
+    },
+    "monitoring": {
+      "price": "0.30",
+      "since": "2026-12-17"
+    },
+    "nat.base": {
+      "price": "32.85",
+      "since": "2026-12-17"
+    },
+    "vm.t4g.micro": {
+      "price": "6.13",
+      "since": "2026-12-17"
+    },
+    "vm.t4g.small": {
+      "price": "12.26",
+      "since": "2026-12-17"
+    },
+    "vm.t4g.medium": {
+      "price": "24.53",
+      "since": "2026-12-17"
+    },
+    "vm.t4g.large": {
+      "price": "49.06",
+      "since": "2026-12-17"
+    },
+    "vm.t4g.xlarge": {
+      "price": "98.11",
+      "since": "2026-12-17"
+    },
+    "vm.t3.micro": {
+      "price": "7.59",
+      "since": "2026-12-17"
+    },
+    "vm.t3.small": {
+      "price": "15.18",
+      "since": "2026-12-17"
+    },
+    "vm.t3.medium": {
+      "price": "30.37",
+      "since": "2026-12-17"
+    },
+    "vm.t3.large": {
+      "price": "60.74",
+      "since": "2026-12-17"
+    },
+    "vm.t3.xlarge": {
+      "price": "121.47",
+      "since": "2026-12-17"
+    },
+    "vm.m7g.medium": {
+      "price": "29.78",
+      "since": "2026-12-17"
+    },
+    "vm.m7g.large": {
+      "price": "59.57",
+      "since": "2026-12-17"
+    },
+    "vm.m7g.xlarge": {
+      "price": "119.14",
+      "since": "2026-12-17"
+    },
+    "vm.m7g.2xlarge": {
+      "price": "238.27",
+      "since": "2026-12-17"
+    },
+    "vm.c7g.medium": {
+      "price": "26.50",
+      "since": "2026-12-17"
+    },
+    "vm.c7g.large": {
+      "price": "52.93",
+      "since": "2026-12-17"
+    },
+    "vm.r7g.medium": {
+      "price": "39.13",
+      "since": "2026-12-17"
+    },
+    "vm.r7g.large": {
+      "price": "78.18",
+      "since": "2026-12-17"
+    },
+    "vm.r7g.xlarge": {
+      "price": "156.37",
+      "since": "2026-12-17"
+    },
+    "vm.r7g.2xlarge": {
+      "price": "312.73",
+      "since": "2026-12-17"
+    },
+    "k8s.cluster": {
+      "price": "73.00",
+      "since": "2026-12-17"
+    }
+  }
+}

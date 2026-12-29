@@ -1,0 +1,40 @@
+rule_files: [alerts.yml]
+evaluation_interval: 1m
+tests:
+  - name: a healthy, busy server raises nothing
+    interval: 1m
+    input_series:
+      - { series: 'up{job="systemcraft",instance="a"}', values: "1x90" }
+      - { series: 'systemcraft_http_requests_total{route="/api/engine/run",status="2xx"}', values: "0+60x90" }
+      - { series: 'systemcraft_http_requests_total{route="/healthz",status="2xx",instance="a"}', values: "0+1x90" }
+      - { series: 'systemcraft_http_request_seconds_bucket{route="/api/engine/run",le="0.1"}', values: "0+60x90" }
+      - { series: 'systemcraft_http_request_seconds_bucket{route="/api/engine/run",le="0.3"}', values: "0+60x90" }
+      - { series: 'systemcraft_http_request_seconds_bucket{route="/api/engine/run",le="+Inf"}', values: "0+60x90" }
+      - { series: 'systemcraft_llm_calls_total{outcome="ok"}', values: "0+1x90" }
+      # people's own keys that are refused are not a fault of the server
+      - { series: 'systemcraft_llm_calls_total{outcome="refused"}', values: "0+5x90" }
+      - { series: 'systemcraft_gate_checks_total{attempt="1",result="pass"}', values: "0+1x90" }
+    alert_rule_test:
+      - { eval_time: 80m, alertname: SystemCraftDown }
+      - { eval_time: 80m, alertname: SystemCraftWrongFigures }
+      - { eval_time: 80m, alertname: SystemCraftServerErrors }
+      - { eval_time: 80m, alertname: SystemCraftSlow }
+      - { eval_time: 80m, alertname: SystemCraftAiFails }
+      - { eval_time: 80m, alertname: SystemCraftAiRetries }
+  - name: everything wrong at once
+    interval: 1m
+    input_series:
+      - { series: 'up{job="systemcraft",instance="a"}', values: "0x90" }
+      - { series: 'systemcraft_http_requests_total{route="/api/engine/run",status="2xx"}', values: "0+54x90" }
+      - { series: 'systemcraft_http_requests_total{route="/api/engine/run",status="5xx"}', values: "0+6x90" }
+      - { series: 'systemcraft_http_requests_total{route="/healthz",status="5xx",instance="a"}', values: "0+1x90" }
+      - { series: 'systemcraft_http_request_seconds_bucket{route="/api/engine/run",le="0.3"}', values: "0+30x90" }
+      - { series: 'systemcraft_http_request_seconds_bucket{route="/api/engine/run",le="1"}', values: "0+60x90" }
+      - { series: 'systemcraft_http_request_seconds_bucket{route="/api/engine/run",le="+Inf"}', values: "0+60x90" }
+      - { series: 'systemcraft_llm_calls_total{outcome="error"}', values: "0+1x90" }
+      - { series: 'systemcraft_gate_checks_total{attempt="1",result="refused"}', values: "0+1x90" }
+      - { series: 'systemcraft_gate_checks_total{attempt="1",result="pass"}', values: "0+1x90" }
+    promql_expr_test:
+      - expr: count(ALERTS{alertstate="firing"})
+        eval_time: 85m
+        exp_samples: [{ labels: "{}", value: 6 }]

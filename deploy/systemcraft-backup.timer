@@ -1,0 +1,11 @@
+[Unit]
+Description=Back up SystemCraft's data every night
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+RandomizedDelaySec=10m
+# after a night switched off, back up at the next start
+Persistent=true
+
+[Install]
+WantedBy=timers.target
