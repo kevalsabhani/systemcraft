@@ -1,5 +1,5 @@
 # One image: the orchestrator serves the built web app.
-FROM node:24-bookworm-slim AS build
+FROM node:26-bookworm-slim AS build
 # the health-check script, which the tests run, uses curl
 RUN apt-get update -qq && apt-get install -yqq --no-install-recommends curl ca-certificates >/dev/null && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
@@ -21,7 +21,7 @@ ARG IMAGE_TESTS=on
 RUN [ "$IMAGE_TESTS" = off ] || npm test -- --maxWorkers=2
 RUN npm run build && { [ "$IMAGE_TESTS" = off ] || npm run eval; }
 
-FROM node:24-bookworm-slim
+FROM node:26-bookworm-slim
 LABEL org.opencontainers.image.title="SystemCraft" org.opencontainers.image.licenses="MIT"
 ENV NODE_ENV=production PORT=8080 HOST=0.0.0.0 DATA_DIR=/data STATIC_DIR=/app/apps/web/dist TRUST_PROXY=loopback
 WORKDIR /app
