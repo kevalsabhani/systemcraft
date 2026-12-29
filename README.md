@@ -23,12 +23,12 @@ It is for the decision before you build: which database, how many replicas, one 
 
 ## Try it
 
-**In your browser:** the demo at [demo.example.com](https://demo.example.com). Designs stay in your browser. It can be away or change at any time, so run your own copy for real work.
+**In your browser:** the demo at [systemcraft-26sx.onrender.com](https://systemcraft-26sx.onrender.com). Designs stay in your browser. It can be away or change at any time, so run your own copy for real work.
 
 **On your machine,** with Docker:
 
 ```bash
-docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/OWNER/systemcraft:1.0.0-beta.1      # then open http://localhost:8080
+docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/kevalsabhani/systemcraft:1.0.0-beta.1      # then open http://localhost:8080
 ```
 
 **From the source,** with Docker or with Node.js 22 or newer:

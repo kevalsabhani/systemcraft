@@ -12,8 +12,8 @@ To use it on your own machine, `docker run` in the [README](README.md#try-it) is
 
 [render.yaml](render.yaml) holds every setting. The code must be in a GitHub, GitLab.com or Bitbucket repository that Render can read.
 
-1. In Render, choose **New → Blueprint** and pick the repository. Or open `https://render.com/deploy?repo=https://github.com/OWNER/systemcraft`.
-2. For `REPORT_URL`, enter where people can report a problem: `https://github.com/OWNER/systemcraft/issues/new/choose`.
+1. In Render, choose **New → Blueprint** and pick the repository. Or open `https://render.com/deploy?repo=https://github.com/kevalsabhani/systemcraft`.
+2. For `REPORT_URL`, enter where people can report a problem: `https://github.com/kevalsabhani/systemcraft/issues/new/choose`.
 3. Choose **Apply**. The first build takes a few minutes.
 4. Open the address Render shows. The booking marketplace opens and reads "Works". `/healthz` answers `"ok":true`.
 
@@ -56,8 +56,8 @@ Take `systemcraft-VERSION.zip` and `SHA256SUMS` from the newest release. The zip
 
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS                                      # nothing was damaged on the way
-gh attestation verify systemcraft-VERSION.zip --repo OWNER/systemcraft        # built by that repository's release job
-gh attestation verify oci://ghcr.io/OWNER/systemcraft:VERSION --repo OWNER/systemcraft
+gh attestation verify systemcraft-VERSION.zip --repo kevalsabhani/systemcraft        # built by that repository's release job
+gh attestation verify oci://ghcr.io/kevalsabhani/systemcraft:VERSION --repo kevalsabhani/systemcraft
 ```
 
 `systemcraft-VERSION.cdx.json` lists every package inside, in the CycloneDX format.
@@ -126,7 +126,7 @@ On Render, they are on the service's **Environment** page. On a VM, they are in 
 A demo lets people look at SystemCraft before they run their own. [Render](#render) is the shortest way. On a VM, install it as above, leave accounts off, and say in `/etc/systemcraft/systemcraft.env` where people can report a problem:
 
 ```bash
-REPORT_URL=https://github.com/OWNER/systemcraft/issues/new/choose
+REPORT_URL=https://github.com/kevalsabhani/systemcraft/issues/new/choose
 ```
 
 - It holds no designs and no accounts, so when the VM is lost you install it again. A copy of the backups elsewhere is not needed.

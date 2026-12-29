@@ -2,7 +2,7 @@
 
 What people who use SystemCraft or run a server will notice. Versions follow [semantic versioning](https://semver.org): from 1.0.0 on, a design file, a shared link and a command that work today keep working until 2.0.0. Parts marked experimental can change in any version.
 
-## 1.0.0-beta.1 (not released yet)
+## 1.0.0-beta.1 (2026-12-29)
 
 The first public version. Open source, under the MIT License.
 
