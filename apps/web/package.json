@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/inter": "^6.0.0",
     "@systemcraft/engine": "0.1.0",
     "@systemcraft/integrations": "0.1.0",
     "@systemcraft/knowledge": "0.1.0",
