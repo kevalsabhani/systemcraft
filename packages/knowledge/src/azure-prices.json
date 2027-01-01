@@ -1,6 +1,6 @@
 {
   "region": "eastus",
-  "readOn": "2026-12-24",
+  "readOn": "2027-01-01",
   "prices": {
     "container.vcpu_hour": "0.0405",
     "container.gb_hour": "0.00445",
