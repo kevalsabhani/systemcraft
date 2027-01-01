@@ -23,8 +23,6 @@ It is for the decision before you build: which database, how many replicas, one 
 
 ## Try it
 
-**In your browser:** the demo at [systemcraft-26sx.onrender.com](https://systemcraft-26sx.onrender.com). Designs stay in your browser. It can be away or change at any time, so run your own copy for real work.
-
 **On your machine,** with Docker:
 
 ```bash
